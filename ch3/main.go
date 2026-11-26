@@ -259,4 +259,17 @@ func main() {
 	var rs []rune = []rune(s7)
 	fmt.Println(bs)
 	fmt.Println(rs)
+
+	// maps
+	// Basic Dec  : map[type]type  k,v pairs
+	var nilmap map[string]int     // nill called nil but returns zero length tho and == nil
+	nonNilMap := map[string]int{} // emptpy map but != nil but has zero length tho
+	teams := map[string][]string{
+		"Lions": {"Ahmed", "Muhammed"},
+	}
+	fmt.Println(nilmap, nonNilMap, teams)
+
+	// Declaring maps using make
+	ages := make(map[int]string, 10) // apart it has size but still gets zero length
+	fmt.Println(ages)
 }

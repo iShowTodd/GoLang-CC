@@ -272,4 +272,16 @@ func main() {
 	// Declaring maps using make
 	ages := make(map[int]string, 10) // apart it has size but still gets zero length
 	fmt.Println(ages)
+
+	// Reading and Wrirting maps
+
+	totalWins := map[string]int{}
+	totalWins["Orcas"] = 1
+	totalWins["Lions"] = 2
+	fmt.Println(totalWins["Orcas"])
+	fmt.Println(totalWins["Kittens"])
+	totalWins["Kittens"]++
+	fmt.Println(totalWins["Kittens"])
+	totalWins["Lions"] = 3
+	fmt.Println(totalWins["Lions"])
 }

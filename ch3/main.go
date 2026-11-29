@@ -296,4 +296,11 @@ func main() {
 	fmt.Println(v, ok)
 	v, ok = m["goodbye"]
 	fmt.Println(v, ok)
+
+	// Deleting from Map
+	m2 := map[string]int{
+		"hello": 5,
+		"world": 10,
+	}
+	delete(m2, "hello")
 }

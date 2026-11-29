@@ -303,4 +303,13 @@ func main() {
 		"world": 10,
 	}
 	delete(m2, "hello")
+
+	// Emptying a map → unlike slices , after clearing the map the length is set to zero
+	m3 := map[string]int{
+		"hello": 5,
+		"world": 10,
+	}
+	fmt.Println(m3, len(m3))
+	clear(m3)
+	fmt.Println(m3, len(m3))
 }

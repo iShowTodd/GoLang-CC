@@ -354,6 +354,7 @@ func main() {
 	var fred person
 	fmt.Println(fred.age, fred.name, fred.cat)
 
+	// struct literal
 	bob := person{}
 	fmt.Println(bob)
 
@@ -363,4 +364,11 @@ func main() {
 		"cat",
 	}
 	fmt.Println(julia)
+
+	// another struct literal
+	beth := person{
+		name: "beth",
+		age:  25,
+	}
+	fmt.Println(beth)
 }

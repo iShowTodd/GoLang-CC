@@ -468,4 +468,47 @@ func main() {
 	// Compiles: = and == work between identical named and anonymous structs.
 	g = f
 	fmt.Println(f == g)
+
+	// Exercises
+	greetings := []string{"Hello", "Hola", "नमस्कार", "こんにちは", "Привіт"}
+
+	greetings1 := greetings[:2]
+	greetings2 := greetings[1:4]
+	greetings3 := greetings[3:]
+	fmt.Println(greetings1, greetings2, greetings3)
+
+	//=====================================================================
+
+	message := "Hi 👧 and 👦"
+
+	runes := []rune(message)
+	fmt.Println(string(runes[3]))
+
+	//=======================================================================
+
+	type Employee struct {
+		firstName string
+		lastName  string
+		id        int
+	}
+	e1 := Employee{
+		firstName: "Ahmed",
+		lastName:  "Arafa",
+		id:        1,
+	}
+	e2 := Employee{
+		"Ahmed",
+		"Arafa",
+		2,
+	}
+
+	var e3 Employee
+
+	e3.firstName = "Ahmed"
+	e3.lastName = "Arafa"
+	e3.id = 3
+
+	fmt.Println(e1)
+	fmt.Println(e2)
+	fmt.Println(e3)
 }

@@ -327,4 +327,19 @@ func main() {
 		"hello": 5,
 	}
 	fmt.Println(maps.Equal(m4, n)) // prints true
+
+	// using maps as a set
+	// Go does not include a set
+	// nevertheless we can simulate it with a map
+	intSet := map[int]bool{}
+	vals := []int{5, 10, 2, 5, 8, 7, 3, 9, 1, 2, 10}
+	for _, v := range vals {
+		intSet[v] = true
+	}
+	fmt.Println(len(vals), len(intSet))
+	fmt.Println(intSet[5])
+	fmt.Println(intSet[500])
+	if intSet[100] {
+		fmt.Println("100 is in the set")
+	}
 }

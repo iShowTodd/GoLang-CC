@@ -371,4 +371,24 @@ func main() {
 		age:  25,
 	}
 	fmt.Println(beth)
+
+	// Anonymous struct
+
+	var human struct {
+		name string
+		age  int
+		pet  string
+	}
+	human.name = "bob"
+	human.age = 50
+	human.pet = "dog"
+	fmt.Println(human)
+	pet := struct {
+		name string
+		kind string
+	}{
+		name: "Fido",
+		kind: "dog",
+	}
+	fmt.Println(pet)
 }

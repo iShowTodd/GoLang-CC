@@ -342,4 +342,25 @@ func main() {
 	if intSet[100] {
 		fmt.Println("100 is in the set")
 	}
+
+	// structs
+
+	type person struct {
+		name string
+		age  int
+		cat  string
+	}
+	// both are declared with zero values
+	var fred person
+	fmt.Println(fred.age, fred.name, fred.cat)
+
+	bob := person{}
+	fmt.Println(bob)
+
+	julia := person{
+		"julia",
+		40,
+		"cat",
+	}
+	fmt.Println(julia)
 }

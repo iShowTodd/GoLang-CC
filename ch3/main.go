@@ -1,6 +1,9 @@
 package main
 
-import "fmt"
+import (
+	"fmt"
+	"maps"
+)
 
 func main() {
 	// Arrays
@@ -312,4 +315,16 @@ func main() {
 	fmt.Println(m3, len(m3))
 	clear(m3)
 	fmt.Println(m3, len(m3))
+
+	// comparing a map
+
+	m4 := map[string]int{
+		"hello": 5,
+		"world": 10,
+	}
+	n := map[string]int{
+		"world": 10,
+		"hello": 5,
+	}
+	fmt.Println(maps.Equal(m4, n)) // prints true
 }

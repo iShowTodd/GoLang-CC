@@ -391,4 +391,81 @@ func main() {
 		kind: "dog",
 	}
 	fmt.Println(pet)
+
+	// converting and comparing structs
+
+	/*
+		Comparing and converting structs in Go
+
+		Comparability:
+		A struct is comparable with == and != only if all of its fields are comparable.
+		Structs made entirely of comparable types are comparable. Structs with slice or
+		map fields are not (function and channel fields also make a struct incomparable).
+		Unlike Python or Ruby, Go has no magic method to override equality, so for
+		incomparable structs you write your own comparison function.
+
+		Different struct types:
+		Just as Go doesn't allow comparing variables of different primitive types, it
+		doesn't allow comparing structs of different types with ==.
+		Go does allow converting one struct type to another, but only if both structs
+		have the same field names, the same field types, and the same field order.
+	*/
+
+	type firstPerson struct {
+		name string
+		age  int
+	}
+
+	// secondPerson: same names, order, and types as firstPerson.
+	// Convertible: secondPerson(f) compiles.
+	// Not comparable with == directly: f == s is a compile error (different types).
+	type secondPerson struct {
+		name string
+		age  int
+	}
+
+	// thirdPerson: same fields, but in a different order.
+	// Not convertible from firstPerson.
+	type thirdPerson struct {
+		age  int
+		name string
+	}
+
+	// fourthPerson: field name differs (firstName instead of name).
+	// Not convertible from firstPerson.
+	type fourthPerson struct {
+		firstName string
+		age       int
+	}
+
+	// fifthPerson: has an additional field (favoriteColor).
+	// Not convertible from firstPerson.
+	type fifthPerson struct {
+		name          string
+		age           int
+		favoriteColor string
+	}
+
+	/*
+	   Anonymous structs:
+	   If two struct variables are compared and at least one has an anonymous struct
+	   type, == works without a type conversion, as long as the fields of both structs
+	   have the same names, order, and types.
+	   Assignment between named and anonymous struct types also works under the same
+	   condition.
+	*/
+
+	f := firstPerson{
+		name: "Bob",
+		age:  50,
+	}
+
+	var g struct {
+		name string
+		age  int
+	}
+
+	// Compiles: = and == work between identical named and anonymous structs.
+	g = f
+	fmt.Println(f == g)
 }

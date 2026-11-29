@@ -1,6 +1,9 @@
 package main
 
-import "fmt"
+import (
+	"fmt"
+	"maps"
+)
 
 func main() {
 	// Arrays
@@ -259,4 +262,253 @@ func main() {
 	var rs []rune = []rune(s7)
 	fmt.Println(bs)
 	fmt.Println(rs)
+
+	// maps
+	// Basic Dec  : map[type]type  k,v pairs
+	var nilmap map[string]int     // nill called nil but returns zero length tho and == nil
+	nonNilMap := map[string]int{} // emptpy map but != nil but has zero length tho
+	teams := map[string][]string{
+		"Lions": {"Ahmed", "Muhammed"},
+	}
+	fmt.Println(nilmap, nonNilMap, teams)
+
+	// Declaring maps using make
+	ages := make(map[int]string, 10) // apart it has size but still gets zero length
+	fmt.Println(ages)
+
+	// Reading and Wrirting maps
+
+	totalWins := map[string]int{}
+	totalWins["Orcas"] = 1
+	totalWins["Lions"] = 2
+	fmt.Println(totalWins["Orcas"])
+	fmt.Println(totalWins["Kittens"])
+	totalWins["Kittens"]++
+	fmt.Println(totalWins["Kittens"])
+	totalWins["Lions"] = 3
+	fmt.Println(totalWins["Lions"])
+
+	// The comma Ok idom (The first return the value the other returns a boolean)
+	m := map[string]int{
+		"hello": 5,
+		"world": 0,
+	}
+	v, ok := m["hello"]
+	fmt.Println(v, ok)
+	v, ok = m["world"]
+	fmt.Println(v, ok)
+	v, ok = m["goodbye"]
+	fmt.Println(v, ok)
+
+	// Deleting from Map
+	m2 := map[string]int{
+		"hello": 5,
+		"world": 10,
+	}
+	delete(m2, "hello")
+
+	// Emptying a map → unlike slices , after clearing the map the length is set to zero
+	m3 := map[string]int{
+		"hello": 5,
+		"world": 10,
+	}
+	fmt.Println(m3, len(m3))
+	clear(m3)
+	fmt.Println(m3, len(m3))
+
+	// comparing a map
+
+	m4 := map[string]int{
+		"hello": 5,
+		"world": 10,
+	}
+	n := map[string]int{
+		"world": 10,
+		"hello": 5,
+	}
+	fmt.Println(maps.Equal(m4, n)) // prints true
+
+	// using maps as a set
+	// Go does not include a set
+	// nevertheless we can simulate it with a map
+	intSet := map[int]bool{}
+	vals := []int{5, 10, 2, 5, 8, 7, 3, 9, 1, 2, 10}
+	for _, v := range vals {
+		intSet[v] = true
+	}
+	fmt.Println(len(vals), len(intSet))
+	fmt.Println(intSet[5])
+	fmt.Println(intSet[500])
+	if intSet[100] {
+		fmt.Println("100 is in the set")
+	}
+
+	// structs
+
+	type person struct {
+		name string
+		age  int
+		cat  string
+	}
+	// both are declared with zero values
+	var fred person
+	fmt.Println(fred.age, fred.name, fred.cat)
+
+	// struct literal
+	bob := person{}
+	fmt.Println(bob)
+
+	julia := person{
+		"julia",
+		40,
+		"cat",
+	}
+	fmt.Println(julia)
+
+	// another struct literal
+	beth := person{
+		name: "beth",
+		age:  25,
+	}
+	fmt.Println(beth)
+
+	// Anonymous struct
+
+	var human struct {
+		name string
+		age  int
+		pet  string
+	}
+	human.name = "bob"
+	human.age = 50
+	human.pet = "dog"
+	fmt.Println(human)
+	pet := struct {
+		name string
+		kind string
+	}{
+		name: "Fido",
+		kind: "dog",
+	}
+	fmt.Println(pet)
+
+	// converting and comparing structs
+
+	/*
+		Comparing and converting structs in Go
+
+		Comparability:
+		A struct is comparable with == and != only if all of its fields are comparable.
+		Structs made entirely of comparable types are comparable. Structs with slice or
+		map fields are not (function and channel fields also make a struct incomparable).
+		Unlike Python or Ruby, Go has no magic method to override equality, so for
+		incomparable structs you write your own comparison function.
+
+		Different struct types:
+		Just as Go doesn't allow comparing variables of different primitive types, it
+		doesn't allow comparing structs of different types with ==.
+		Go does allow converting one struct type to another, but only if both structs
+		have the same field names, the same field types, and the same field order.
+	*/
+
+	type firstPerson struct {
+		name string
+		age  int
+	}
+
+	// secondPerson: same names, order, and types as firstPerson.
+	// Convertible: secondPerson(f) compiles.
+	// Not comparable with == directly: f == s is a compile error (different types).
+	type secondPerson struct {
+		name string
+		age  int
+	}
+
+	// thirdPerson: same fields, but in a different order.
+	// Not convertible from firstPerson.
+	type thirdPerson struct {
+		age  int
+		name string
+	}
+
+	// fourthPerson: field name differs (firstName instead of name).
+	// Not convertible from firstPerson.
+	type fourthPerson struct {
+		firstName string
+		age       int
+	}
+
+	// fifthPerson: has an additional field (favoriteColor).
+	// Not convertible from firstPerson.
+	type fifthPerson struct {
+		name          string
+		age           int
+		favoriteColor string
+	}
+
+	/*
+	   Anonymous structs:
+	   If two struct variables are compared and at least one has an anonymous struct
+	   type, == works without a type conversion, as long as the fields of both structs
+	   have the same names, order, and types.
+	   Assignment between named and anonymous struct types also works under the same
+	   condition.
+	*/
+
+	f := firstPerson{
+		name: "Bob",
+		age:  50,
+	}
+
+	var g struct {
+		name string
+		age  int
+	}
+
+	// Compiles: = and == work between identical named and anonymous structs.
+	g = f
+	fmt.Println(f == g)
+
+	// Exercises
+	greetings := []string{"Hello", "Hola", "नमस्कार", "こんにちは", "Привіт"}
+
+	greetings1 := greetings[:2]
+	greetings2 := greetings[1:4]
+	greetings3 := greetings[3:]
+	fmt.Println(greetings1, greetings2, greetings3)
+
+	//=====================================================================
+
+	message := "Hi 👧 and 👦"
+
+	runes := []rune(message)
+	fmt.Println(string(runes[3]))
+
+	//=======================================================================
+
+	type Employee struct {
+		firstName string
+		lastName  string
+		id        int
+	}
+	e1 := Employee{
+		firstName: "Ahmed",
+		lastName:  "Arafa",
+		id:        1,
+	}
+	e2 := Employee{
+		"Ahmed",
+		"Arafa",
+		2,
+	}
+
+	var e3 Employee
+
+	e3.firstName = "Ahmed"
+	e3.lastName = "Arafa"
+	e3.id = 3
+
+	fmt.Println(e1)
+	fmt.Println(e2)
+	fmt.Println(e3)
 }
